@@ -1,0 +1,23 @@
+# Blueprint Render: deploy otomatis dari repo GitHub.
+services:
+  - type: web
+    name: devhub-pro
+    runtime: node
+    plan: starter            # disk persisten butuh paket berbayar
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: AIZZZ_RADIT
+        value: INDONESIA, GIBRAN FUFUFAFA 
+      - key: WOWO.MBG
+        sync: false          # isi di dashboard Render, jangan di repo
+    disk:
+      name: devhub-data
+      mountPath: /var/data
+      sizeGB: 1
+      
